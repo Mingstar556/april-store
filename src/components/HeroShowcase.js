@@ -108,56 +108,58 @@ export default function HeroShowcase() {
             Cloth: {activeSuit.fabric}
           </p>
 
-          {/* Left / Right Controls + Swipe Hint */}
-          <div className="mt-7 flex items-center gap-3">
+          {/* Swipe Hint */}
+          <div className="mt-7 flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-black/45">
+            <MoveHorizontal size={14} />
+            <span>Swipe model or use side arrows</span>
+          </div>
+        </div>
+
+        {/* MIDDLE: Borderless Model with Left/Right Side Arrows */}
+        <div className="lg:col-span-4 order-1 lg:order-2 flex items-center justify-center">
+          <div className="relative flex items-center justify-center w-full max-w-[460px]">
             <button
               type="button"
               onClick={() => stepSuit(-1)}
               aria-label="Previous suit"
-              className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/80 text-black shadow-sm"
+              className="pressable z-20 -mr-4 sm:-mr-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white/90 text-black shadow-editorial backdrop-blur-md"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={16} />
             </button>
+
+            <div
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
+              style={{ touchAction: "pan-y" }}
+              className="relative w-full max-w-[360px] sm:max-w-[400px] cursor-grab active:cursor-grabbing select-none"
+            >
+              {/* Large soft shadow backdrop behind the character */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
+              />
+
+              <div
+                ref={modelWrapRef}
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] shadow-[0_48px_90px_-24px_rgba(0,0,0,0.45)]"
+              >
+                <img
+                  src={activeSuit.image}
+                  alt={activeSuit.name}
+                  className="h-full w-full object-cover object-top"
+                  draggable={false}
+                />
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={() => stepSuit(1)}
               aria-label="Next suit"
-              className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/80 text-black shadow-sm"
+              className="pressable z-20 -ml-4 sm:-ml-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white/90 text-black shadow-editorial backdrop-blur-md"
             >
-              <ArrowRight size={15} />
+              <ArrowRight size={16} />
             </button>
-            <span className="ml-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-black/45">
-              <MoveHorizontal size={14} />
-              Swipe model
-            </span>
-          </div>
-        </div>
-
-        {/* MIDDLE: Borderless Model with Larger Shadow Backdrop */}
-        <div className="lg:col-span-4 order-1 lg:order-2 flex items-center justify-center">
-          <div
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-            style={{ touchAction: "pan-y" }}
-            className="relative w-full max-w-[380px] sm:max-w-[430px] cursor-grab active:cursor-grabbing select-none"
-          >
-            {/* Large soft shadow backdrop behind the character */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
-            />
-
-            <div
-              ref={modelWrapRef}
-              className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] shadow-[0_48px_90px_-24px_rgba(0,0,0,0.45)]"
-            >
-              <img
-                src={activeSuit.image}
-                alt={activeSuit.name}
-                className="h-full w-full object-cover object-top"
-                draggable={false}
-              />
-            </div>
           </div>
         </div>
 
