@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import SuitShowcase3D from "@/components/SuitShowcase3D";
+import HeroShowcase from "@/components/HeroShowcase";
 import EditorialShowcase from "@/components/EditorialShowcase";
 import { FALLBACK_PRODUCTS, fetchProductsFromBackend } from "@/lib/catalog";
 
@@ -14,7 +14,7 @@ export default function HomePage() {
 
   return (
     <>
-      <SuitShowcase3D />
+      <HeroShowcase />
       <Suspense
         fallback={<EditorialShowcase featuredProducts={fallbackFeatured} />}
       >

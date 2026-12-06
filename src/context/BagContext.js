@@ -3,11 +3,12 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const BagContext = createContext(null);
-const STORAGE_KEY = "april_bag_v1";
+const STORAGE_KEY = "april_cart_v1";
 
 export function BagProvider({ children }) {
   const [items, setItems] = useState([]);
   const [hydrated, setHydrated] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -31,7 +32,10 @@ export function BagProvider({ children }) {
     }
   }, [items, hydrated]);
 
-  const addItem = (product, size) => {
+  const openCart = () => setIsOpen(true);
+  const closeCart = () => setIsOpen(false);
+
+  const addItem = (product, size, openDrawer = true) => {
     setItems((prev) => {
       const existing = prev.find(
         (i) => i.slug === product.slug && i.size === size
@@ -50,11 +54,13 @@ export function BagProvider({ children }) {
           name: product.name,
           category: product.category,
           price_cents: product.price_cents,
+          image: product.image || "/images/tuxedo-model.jpg",
           size,
           quantity: 1,
         },
       ];
     });
+    if (openDrawer) setIsOpen(true);
   };
 
   const updateQuantity = (slug, size, delta) => {
@@ -79,7 +85,17 @@ export function BagProvider({ children }) {
 
   return (
     <BagContext.Provider
-      value={{ items, count, totalCents, addItem, updateQuantity, clearBag }}
+      value={{
+        items,
+        count,
+        totalCents,
+        isOpen,
+        openCart,
+        closeCart,
+        addItem,
+        updateQuantity,
+        clearBag,
+      }}
     >
       {children}
     </BagContext.Provider>

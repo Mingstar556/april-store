@@ -4,6 +4,7 @@ import "./globals.css";
 import { BagProvider } from "@/context/BagContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 
 const cormorant = Cormorant_Garamond({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
             <Suspense fallback={null}>
               <Navbar />
             </Suspense>
+            <CartDrawer />
             <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScroll>

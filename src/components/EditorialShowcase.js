@@ -8,23 +8,26 @@ import ProductCard from "@/components/ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PILLARS = [
+const CHAPTER_BOXES = [
   {
     number: "01",
     title: "Suits & Tuxedos",
-    copy: "Floating horsehair canvas, roped shoulders, and matte barathea wool cut for candlelight and flash.",
-    href: "/collections?category=tuxedo",
+    copy: "Floating horsehair canvas, roped shoulders, and matte barathea wool cut for evening rooms.",
+    image: "/images/db-suit-model.jpg",
+    href: "/collections?category=suit",
   },
   {
     number: "02",
-    title: "Business Tailoring",
-    copy: "High-twist 280g travel worsted that sheds creases between boarding and the boardroom.",
-    href: "/collections?category=business-suit",
+    title: "Dress Shirts & Silk Ties",
+    copy: "Crisp white poplin shirts paired with seven-fold Como grenadine silk ties.",
+    image: "/images/shirt-tie-model.jpg",
+    href: "/collections?category=tie",
   },
   {
     number: "03",
-    title: "Silk Ties & Loafers",
-    copy: "Seven-fold Como grenadine silk and Goodyear-welted French box calfskin to ground the line.",
+    title: "Goodyear-Welted Loafers",
+    copy: "Hand-lasted French box calfskin with oak-bark leather soles to ground the silhouette.",
+    image: "/images/loafer-model.jpg",
     href: "/collections?category=loafer",
   },
 ];
@@ -37,11 +40,11 @@ export default function EditorialShowcase({ featuredProducts }) {
       gsap.utils.toArray(".reveal-up").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 36, opacity: 0 },
+          { y: 32, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
@@ -57,132 +60,154 @@ export default function EditorialShowcase({ featuredProducts }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="space-y-32 px-4 sm:px-8 pt-16">
-      {/* Editorial Story Section */}
-      <section className="mx-auto max-w-6xl reveal-up">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center rounded-[36px] border border-black/8 bg-white p-8 sm:p-14 shadow-float">
-          <div className="lg:col-span-7">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-black/45">
+    <div ref={containerRef}>
+      {/* Band 1: Dark Obsidian Editorial Section (Varied Background) */}
+      <section className="w-full bg-[#0A0A0A] text-white py-24 px-4 sm:px-8 reveal-up">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6">
+            <p className="text-[11px] uppercase tracking-[0.25em] text-white/50">
               The April Philosophy
             </p>
-            <h2 className="font-editorial mt-4 text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-black">
+            <h2 className="font-editorial mt-4 text-4xl sm:text-5xl lg:text-6xl leading-[1.04]">
               White light. Black wool. Nothing left to distract.
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-black/65 max-w-xl">
-              Every April garment begins in monochrome. Removing color forces
-              proportion, shoulder pitch, and cloth weight to carry the entire
-              presence of the wearer.
+            <p className="mt-6 text-base leading-relaxed text-white/70 max-w-xl">
+              Every April garment is built in strict monochrome. Removing color
+              forces shoulder pitch, cloth weight, and hand-basted proportion to
+              carry the presence of the wearer.
             </p>
-            <div className="mt-8">
+
+            {/* Box Metrics */}
+            <div className="mt-8 grid grid-cols-3 gap-3 max-w-lg">
+              {[
+                { label: "Canvas", value: "Horsehair" },
+                { label: "Cloth", value: "Super 150s" },
+                { label: "Palette", value: "White / Black" },
+              ].map((box) => (
+                <div
+                  key={box.label}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-4"
+                >
+                  <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50">
+                    {box.label}
+                  </span>
+                  <span className="mt-1 block text-sm font-medium text-white">
+                    {box.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-9">
               <Link
                 href="/atelier"
-                className="pressable inline-flex items-center gap-3 rounded-full border border-black/15 px-6 py-3 text-xs uppercase tracking-[0.2em] text-black hover:bg-black hover:text-white transition-colors"
+                className="pressable inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-black"
               >
                 Enter the Atelier &rarr;
               </Link>
             </div>
           </div>
 
-          {/* Hand-drawn tailor pattern chalk illustration */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="w-full max-w-sm rounded-3xl bg-[#0A0A0A] p-8 text-white shadow-float">
-              <svg viewBox="0 0 260 220" className="w-full h-auto" fill="none">
-                <path
-                  d="M65 30 L130 18 L195 30 L215 62 L202 185 L58 185 L45 62 Z"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.4"
-                  strokeDasharray="5 5"
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="overflow-hidden rounded-3xl border border-white/15">
+                <img
+                  src="/images/tuxedo-model.jpg"
+                  alt="April Tuxedo Tailoring"
+                  className="aspect-[3/4] w-full object-cover object-top"
                 />
-                <path
-                  d="M95 24 L130 105 L165 24"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.6"
+              </div>
+              <div className="overflow-hidden rounded-3xl border border-white/15 mt-8">
+                <img
+                  src="/images/shirt-tie-model.jpg"
+                  alt="April Crisp White Shirt and Silk Tie"
+                  className="aspect-[3/4] w-full object-cover object-top"
                 />
-                <path
-                  d="M130 105 L130 185"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.2"
-                  opacity="0.6"
-                />
-                <circle cx="130" cy="126" r="3" fill="#FFFFFF" />
-                <circle cx="130" cy="152" r="3" fill="#FFFFFF" />
-                <path
-                  d="M36 96 C 90 90, 170 104, 224 94"
-                  stroke="#FFFFFF"
-                  strokeWidth="0.9"
-                  strokeDasharray="2 4"
-                  opacity="0.5"
-                />
-              </svg>
-              <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/60">
-                <span>Chalk Pattern No. 04</span>
-                <span>Floating Canvas</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Three Pillars Showcase */}
-      <section className="mx-auto max-w-6xl reveal-up">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-black/45">
-              Wardrobe Architecture
-            </p>
-            <h2 className="font-editorial mt-2 text-4xl sm:text-5xl text-black">
-              Built in three chapters.
-            </h2>
-          </div>
-          <Link
-            href="/collections"
-            className="text-xs uppercase tracking-[0.2em] text-black/70 hover:text-black"
-          >
-            Explore Full Catalog &rarr;
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {PILLARS.map((pillar) => (
+      {/* Band 2: Pure White Wardrobe Architecture Boxes */}
+      <section className="w-full bg-white py-24 px-4 sm:px-8 reveal-up">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-black/45">
+                Wardrobe Architecture
+              </p>
+              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl text-black">
+                Built in three chapters.
+              </h2>
+            </div>
             <Link
-              key={pillar.number}
-              href={pillar.href}
-              className="pressable hover-lift rounded-[28px] border border-black/8 bg-white p-8 shadow-editorial flex flex-col justify-between min-h-[260px]"
+              href="/collections"
+              className="text-xs uppercase tracking-[0.2em] text-black/70 hover:text-black"
             >
-              <div>
-                <span className="text-[11px] uppercase tracking-[0.24em] text-black/40">
-                  {pillar.number}
-                </span>
-                <h3 className="font-editorial mt-4 text-3xl text-black">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-black/60">
-                  {pillar.copy}
-                </p>
-              </div>
-              <span className="mt-8 text-xs uppercase tracking-[0.2em] text-black">
-                View Chapter &rarr;
-              </span>
+              Explore Full Catalog &rarr;
             </Link>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {CHAPTER_BOXES.map((pillar) => (
+              <Link
+                key={pillar.number}
+                href={pillar.href}
+                className="group pressable hover-lift rounded-[28px] border border-black/10 bg-white p-5 shadow-editorial flex flex-col justify-between"
+              >
+                <div>
+                  <div className="overflow-hidden rounded-[20px] bg-[#F4F3EF] mb-5">
+                    <img
+                      src={pillar.image}
+                      alt={pillar.title}
+                      className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <span className="text-[11px] uppercase tracking-[0.24em] text-black/40">
+                    {pillar.number}
+                  </span>
+                  <h3 className="font-editorial mt-2 text-3xl text-black">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-black/60">
+                    {pillar.copy}
+                  </p>
+                </div>
+                <span className="mt-6 pt-4 border-t border-black/8 text-xs uppercase tracking-[0.2em] text-black">
+                  View Chapter &rarr;
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Curated Featured Pieces */}
-      <section className="mx-auto max-w-6xl reveal-up">
-        <div className="mb-10">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-black/45">
-            Selected Works
-          </p>
-          <h2 className="font-editorial mt-2 text-4xl sm:text-5xl text-black">
-            Signature Tailoring &amp; Footwear
-          </h2>
-        </div>
+      {/* Band 3: Soft Stone Featured Products Grid */}
+      <section className="w-full bg-[#F6F5F1] py-24 px-4 sm:px-8 reveal-up">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-black/45">
+                Selected Works
+              </p>
+              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl text-black">
+                Suits, Shirts, Ties &amp; Loafers
+              </h2>
+            </div>
+            <Link
+              href="/collections"
+              className="pressable rounded-full border border-black/15 bg-white px-6 py-2.5 text-xs uppercase tracking-[0.2em] text-black"
+            >
+              View All 8 Pieces
+            </Link>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredProducts.slice(0, 3).map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProducts.slice(0, 6).map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
         </div>
       </section>
     </div>
