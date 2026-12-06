@@ -41,15 +41,15 @@ export default function HeroShowcase() {
     if (modelWrapRef.current) {
       gsap.fromTo(
         modelWrapRef.current,
-        { x: dir * 48, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
+        { x: dir * 40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.85, ease: "power2.out" }
       );
     }
     if (infoRef.current) {
       gsap.fromTo(
         infoRef.current,
-        { x: dir * 18, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }
+        { x: dir * 16, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.75, ease: "power2.out" }
       );
     }
   }, [activeIndex]);
@@ -81,7 +81,7 @@ export default function HeroShowcase() {
             <span>{activeSuit.fit}</span>
           </div>
 
-          <h1 className="font-editorial mt-3 text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.0] text-black">
+          <h1 className="font-editorial mt-3 text-4xl sm:text-5xl lg:text-[52px] font-normal tracking-[-0.025em] leading-[1.0] text-black">
             {activeSuit.name}
           </h1>
 
@@ -115,28 +115,28 @@ export default function HeroShowcase() {
           </div>
         </div>
 
-        {/* MIDDLE: Borderless Model with Left/Right Side Arrows */}
-        <div className="lg:col-span-4 order-1 lg:order-2 flex items-center justify-center">
-          <div className="relative flex items-center justify-center w-full max-w-[460px]">
+        {/* MIDDLE: Larger Borderless Model with Spaced Left/Right Arrows */}
+        <div className="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
+          <div className="relative flex items-center justify-center gap-3 sm:gap-5 w-full">
             <button
               type="button"
               onClick={() => stepSuit(-1)}
               aria-label="Previous suit"
-              className="pressable z-20 -mr-4 sm:-mr-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white/90 text-black shadow-editorial backdrop-blur-md"
+              className="pressable z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white transition-colors duration-300"
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={16} strokeWidth={1.5} />
             </button>
 
             <div
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
               style={{ touchAction: "pan-y" }}
-              className="relative w-full max-w-[360px] sm:max-w-[400px] cursor-grab active:cursor-grabbing select-none"
+              className="relative w-full max-w-[400px] sm:max-w-[450px] cursor-grab active:cursor-grabbing select-none"
             >
               {/* Large soft shadow backdrop behind the character */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
+                className="pointer-events-none absolute -inset-7 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
               />
 
               <div
@@ -156,15 +156,15 @@ export default function HeroShowcase() {
               type="button"
               onClick={() => stepSuit(1)}
               aria-label="Next suit"
-              className="pressable z-20 -ml-4 sm:-ml-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white/90 text-black shadow-editorial backdrop-blur-md"
+              className="pressable z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white transition-colors duration-300"
             >
-              <ArrowRight size={16} />
+              <ArrowRight size={16} strokeWidth={1.5} />
             </button>
           </div>
         </div>
 
         {/* RIGHT: 4 Small Square Preview Boxes + Price + Buy Button */}
-        <div className="lg:col-span-4 order-3 flex flex-col justify-center lg:pl-4">
+        <div className="lg:col-span-3 order-3 flex flex-col justify-center lg:pl-2">
           <p className="text-[11px] uppercase tracking-[0.22em] text-black/45 mb-3">
             Next Silhouettes
           </p>
