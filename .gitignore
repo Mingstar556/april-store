@@ -1,19 +1,16 @@
 # Dependencies
-node_modules/
-.venv/
-__pycache__/
-*.pyc
+/node_modules
+/.pnp
+.pnp.*
 
 # Next.js
-apps/web/.next/
-apps/web/out/
+/.next/
+/out/
+/build
 
-# Expo
-apps/mobile/.expo/
-
-# Local SQLite fallback & env
-apps/api/april_fallback.db
-.env
-.env.local
-*.log
+# Misc
 .DS_Store
+*.pem
+.env*
+npm-debug.log*
+.vercel
