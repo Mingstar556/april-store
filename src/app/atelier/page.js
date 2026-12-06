@@ -80,19 +80,19 @@ export default function AtelierPage() {
         </div>
 
         {/* Craft Pillars */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-8">
           {CRAFT_NOTES.map((note) => (
             <div
               key={note.code}
-              className="rounded-[28px] border border-black/10 bg-white p-8 shadow-editorial"
+              className="min-w-0 rounded-2xl sm:rounded-[28px] border border-black/10 bg-white p-4 sm:p-8 shadow-editorial"
             >
-              <span className="font-editorial italic text-3xl text-black/40">
+              <span className="font-editorial italic text-xl sm:text-3xl text-black/40">
                 {note.code}
               </span>
-              <h3 className="font-editorial mt-4 text-2xl text-black">
+              <h3 className="font-editorial mt-2 sm:mt-4 text-base sm:text-2xl text-black">
                 {note.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-black/60">
+              <p className="mt-1.5 sm:mt-3 text-[11px] sm:text-sm leading-relaxed text-black/60">
                 {note.detail}
               </p>
             </div>

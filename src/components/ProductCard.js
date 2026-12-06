@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
   const { addItem } = useBag();
 
   return (
-    <div className="group flex flex-col justify-between rounded-xl sm:rounded-[28px] border border-black/10 bg-white p-2.5 sm:p-5 shadow-editorial hover-lift transition-all duration-300">
+    <div className="group min-w-0 flex flex-col justify-between rounded-xl sm:rounded-[28px] border border-black/10 bg-white p-2.5 sm:p-5 shadow-editorial hover-lift transition-all duration-300">
       <div>
         <Link
           href={`/product/${product.slug}`}
