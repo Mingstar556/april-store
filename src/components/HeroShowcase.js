@@ -19,31 +19,37 @@ const HERO_SUITS = FALLBACK_PRODUCTS.filter((p) =>
 export default function HeroShowcase() {
   const { addItem } = useBag();
   const [activeIndex, setActiveIndex] = useState(0);
-  const photoRef = useRef(null);
+  const directionRef = useRef(1);
+  const modelWrapRef = useRef(null);
   const infoRef = useRef(null);
   const swipeRef = useRef({ startX: 0, dragging: false });
 
   const activeSuit = HERO_SUITS[activeIndex];
 
+  const selectSuit = (nextIndex, dir) => {
+    directionRef.current = dir;
+    setActiveIndex(nextIndex);
+  };
+
   const stepSuit = (dir) => {
-    setActiveIndex(
-      (prev) => (prev + dir + HERO_SUITS.length) % HERO_SUITS.length
-    );
+    const next = (activeIndex + dir + HERO_SUITS.length) % HERO_SUITS.length;
+    selectSuit(next, dir);
   };
 
   useEffect(() => {
-    if (photoRef.current) {
+    const dir = directionRef.current;
+    if (modelWrapRef.current) {
       gsap.fromTo(
-        photoRef.current,
-        { opacity: 0.4, scale: 1.03 },
-        { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }
+        modelWrapRef.current,
+        { x: dir * 48, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
       );
     }
     if (infoRef.current) {
       gsap.fromTo(
         infoRef.current,
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }
+        { x: dir * 18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }
       );
     }
   }, [activeIndex]);
@@ -56,139 +62,165 @@ export default function HeroShowcase() {
     if (!swipeRef.current.dragging) return;
     swipeRef.current.dragging = false;
     const dx = e.clientX - swipeRef.current.startX;
-    if (Math.abs(dx) > 56) {
+    if (Math.abs(dx) > 48) {
+      // Swiping left (dx < 0) advances forward (dir = 1); swiping right goes back (dir = -1)
       stepSuit(dx < 0 ? 1 : -1);
     }
   };
 
   return (
-    <section className="relative min-h-[100svh] w-full bg-[#F6F5F1] pt-28 pb-16 px-4 sm:px-8 flex items-center">
-      <div className="mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left: Suit Information & Short Description */}
-        <div ref={infoRef} className="lg:col-span-6 order-2 lg:order-1">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-black/12 bg-white px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-black/70 shadow-sm">
-            <span>0{activeIndex + 1} / 0{HERO_SUITS.length}</span>
-            <span className="h-1 w-1 rounded-full bg-black/35" />
+    <section className="relative min-h-[100svh] w-full bg-[#EFECE6] pt-28 pb-16 px-4 sm:px-8 flex items-center overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* LEFT: Short Description about the Suit */}
+        <div ref={infoRef} className="lg:col-span-4 order-2 lg:order-1">
+          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-black/55">
+            <span>
+              0{activeIndex + 1} / 0{HERO_SUITS.length}
+            </span>
+            <span>&middot;</span>
             <span>{activeSuit.fit}</span>
           </div>
 
-          <h1 className="font-editorial mt-5 text-5xl sm:text-6xl lg:text-[68px] font-normal tracking-[-0.025em] leading-[0.98] text-black">
+          <h1 className="font-editorial mt-3 text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.0] text-black">
             {activeSuit.name}
           </h1>
 
           {/* Hand-drawn underline accent */}
           <svg
-            viewBox="0 0 260 14"
-            className="w-44 h-3.5 text-black/40 mt-3"
+            viewBox="0 0 240 12"
+            className="w-36 h-3 text-black/35 mt-3"
             fill="none"
             aria-hidden="true"
           >
             <path
-              d="M2 9 Q 75 2, 155 8 T 256 6"
+              d="M2 8 Q 70 2, 145 7 T 236 5"
               stroke="currentColor"
               strokeWidth="1.4"
               strokeLinecap="round"
             />
           </svg>
 
-          <p className="mt-5 text-base leading-relaxed text-black/70 max-w-lg">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-black/70 max-w-sm">
             {activeSuit.description}
           </p>
 
-          {/* Structured Box Specs */}
-          <div className="mt-7 grid grid-cols-2 gap-3.5 max-w-lg">
-            <div className="rounded-2xl border border-black/10 bg-white p-4 shadow-[0_14px_32px_-18px_rgba(0,0,0,0.12)]">
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-black/45">
-                Cloth
-              </span>
-              <span className="mt-1 block text-xs sm:text-sm font-medium text-black">
-                {activeSuit.fabric}
-              </span>
-            </div>
-            <div className="rounded-2xl border border-black/10 bg-white p-4 shadow-[0_14px_32px_-18px_rgba(0,0,0,0.12)]">
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-black/45">
-                Atelier Note
-              </span>
-              <span className="mt-1 block text-xs sm:text-sm font-medium text-black">
-                {activeSuit.subtitle}
-              </span>
-            </div>
-          </div>
+          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-black/50">
+            Cloth: {activeSuit.fabric}
+          </p>
 
-          {/* Left / Right Suit Switcher */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => stepSuit(-1)}
-                aria-label="Previous suit"
-                className="pressable flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-sm"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepSuit(1)}
-                aria-label="Next suit"
-                className="pressable flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-sm"
-              >
-                <ArrowRight size={16} />
-              </button>
-            </div>
-
-            <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-black/45">
-              <MoveHorizontal size={14} />
-              Swipe photo or click arrows
-            </span>
-
-            <Link
-              href={`/product/${activeSuit.slug}`}
-              className="ml-auto text-xs uppercase tracking-[0.2em] text-black underline underline-offset-4 hover:opacity-70"
+          {/* Left / Right Controls + Swipe Hint */}
+          <div className="mt-7 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => stepSuit(-1)}
+              aria-label="Previous suit"
+              className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/80 text-black shadow-sm"
             >
-              Full Details
-            </Link>
+              <ArrowLeft size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepSuit(1)}
+              aria-label="Next suit"
+              className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/80 text-black shadow-sm"
+            >
+              <ArrowRight size={15} />
+            </button>
+            <span className="ml-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-black/45">
+              <MoveHorizontal size={14} />
+              Swipe model
+            </span>
           </div>
         </div>
 
-        {/* Right: Real 2D AI Model Photo + Price + Order Button */}
-        <div className="lg:col-span-6 order-1 lg:order-2">
+        {/* MIDDLE: Borderless Model with Larger Shadow Backdrop */}
+        <div className="lg:col-span-4 order-1 lg:order-2 flex items-center justify-center">
           <div
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             style={{ touchAction: "pan-y" }}
-            className="relative mx-auto max-w-md lg:max-w-none rounded-[32px] border border-black/10 bg-white p-3.5 shadow-float select-none"
+            className="relative w-full max-w-[380px] sm:max-w-[430px] cursor-grab active:cursor-grabbing select-none"
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px] bg-[#ECEAE4]">
+            {/* Large soft shadow backdrop behind the character */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
+            />
+
+            <div
+              ref={modelWrapRef}
+              className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] shadow-[0_48px_90px_-24px_rgba(0,0,0,0.45)]"
+            >
               <img
-                ref={photoRef}
                 src={activeSuit.image}
                 alt={activeSuit.name}
                 className="h-full w-full object-cover object-top"
                 draggable={false}
               />
-
-              {/* Glassmorphic Price + Order Bar */}
-              <div className="absolute inset-x-4 bottom-4 glass-surface rounded-2xl p-4 flex items-center justify-between gap-4 shadow-editorial">
-                <div>
-                  <span className="block text-[10px] uppercase tracking-[0.22em] text-black/55">
-                    Price
-                  </span>
-                  <span className="font-editorial text-3xl font-medium text-black leading-none">
-                    {formatPrice(activeSuit.price_cents)}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    addItem(activeSuit, activeSuit.sizes[1] || activeSuit.sizes[0])
-                  }
-                  className="pressable hover-lift rounded-full bg-black px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)]"
-                >
-                  Order Now
-                </button>
-              </div>
             </div>
+          </div>
+        </div>
+
+        {/* RIGHT: 4 Small Square Preview Boxes + Price + Buy Button */}
+        <div className="lg:col-span-4 order-3 flex flex-col justify-center lg:pl-4">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-black/45 mb-3">
+            Next Silhouettes
+          </p>
+
+          {/* 4 Small Square Boxes */}
+          <div className="grid grid-cols-4 lg:grid-cols-2 gap-3 max-w-xs lg:max-w-[260px]">
+            {HERO_SUITS.map((suit, idx) => {
+              const isCurrent = idx === activeIndex;
+              const dir = idx >= activeIndex ? 1 : -1;
+              return (
+                <button
+                  key={suit.slug}
+                  type="button"
+                  onClick={() => selectSuit(idx, dir)}
+                  aria-label={`View ${suit.name}`}
+                  className={`pressable group relative aspect-square overflow-hidden rounded-2xl border transition-all ${
+                    isCurrent
+                      ? "border-black ring-2 ring-black/80 shadow-editorial"
+                      : "border-black/10 opacity-65 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={suit.image}
+                    alt={suit.name}
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Price + Buy Button below the 4 boxes */}
+          <div className="mt-7 max-w-xs lg:max-w-[260px] border-t border-black/10 pt-5">
+            <div className="flex items-baseline justify-between mb-4">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-black/50">
+                Price
+              </span>
+              <span className="font-editorial text-4xl font-medium text-black leading-none">
+                {formatPrice(activeSuit.price_cents)}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                addItem(activeSuit, activeSuit.sizes[1] || activeSuit.sizes[0])
+              }
+              className="pressable hover-lift w-full rounded-full bg-black py-4 text-xs uppercase tracking-[0.22em] font-medium text-white shadow-[0_20px_40px_-14px_rgba(0,0,0,0.5)]"
+            >
+              Buy
+            </button>
+
+            <Link
+              href={`/product/${activeSuit.slug}`}
+              className="mt-3 block text-center text-[11px] uppercase tracking-[0.18em] text-black/55 hover:text-black"
+            >
+              View Sizing &amp; Details &rarr;
+            </Link>
           </div>
         </div>
       </div>
