@@ -98,7 +98,7 @@ export default function Navbar() {
             </button>
             <Link
               href="/"
-              className="font-editorial text-3xl sm:text-[34px] font-medium tracking-[-0.03em] text-black leading-none select-none"
+              className="font-editorial text-2xl sm:text-[34px] font-medium tracking-[-0.03em] text-black leading-none select-none"
             >
               April
             </Link>
@@ -131,9 +131,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCart}
-              className="pressable flex items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-medium tracking-[0.14em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
+              className="pressable flex items-center gap-1.5 sm:gap-2 rounded-full bg-black px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium tracking-[0.14em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
             >
-              <ShoppingCart size={14} strokeWidth={1.75} />
+              <ShoppingCart size={13} strokeWidth={1.75} />
               <span>Cart</span>
               <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-[10px] font-semibold text-black px-1">
                 {count}

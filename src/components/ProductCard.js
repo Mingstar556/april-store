@@ -8,11 +8,11 @@ export default function ProductCard({ product }) {
   const { addItem } = useBag();
 
   return (
-    <div className="group flex flex-col justify-between rounded-2xl sm:rounded-[28px] border border-black/10 bg-white p-3 sm:p-5 shadow-editorial hover-lift transition-all duration-300">
+    <div className="group flex flex-col justify-between rounded-xl sm:rounded-[28px] border border-black/10 bg-white p-2.5 sm:p-5 shadow-editorial hover-lift transition-all duration-300">
       <div>
         <Link
           href={`/product/${product.slug}`}
-          className="block relative aspect-[3/4] w-full overflow-hidden rounded-xl sm:rounded-[20px] bg-[#F4F3EF] border border-black/5"
+          className="block relative aspect-[3/4] w-full overflow-hidden rounded-lg sm:rounded-[20px] bg-[#F4F3EF] border border-black/5"
         >
           <img
             src={product.image}
@@ -24,15 +24,15 @@ export default function ProductCard({ product }) {
           </span>
         </Link>
 
-        <div className="mt-3 sm:mt-5 px-0.5 sm:px-1">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
+        <div className="mt-2.5 sm:mt-5 px-0.5 sm:px-1">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-3">
             <Link
               href={`/product/${product.slug}`}
-              className="font-editorial text-lg sm:text-2xl leading-snug text-black hover:underline line-clamp-1"
+              className="font-editorial text-sm sm:text-xl lg:text-2xl leading-snug text-black hover:underline line-clamp-1"
             >
               {product.name}
             </Link>
-            <span className="text-xs sm:text-sm font-semibold text-black shrink-0">
+            <span className="text-[11px] sm:text-sm font-semibold text-black shrink-0">
               {formatPrice(product.price_cents)}
             </span>
           </div>
@@ -43,14 +43,14 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Structured Box Footer */}
-      <div className="mt-3 sm:mt-5 pt-3 sm:pt-4 border-t border-black/8 flex items-center justify-between gap-2 px-0.5 sm:px-1">
+      <div className="mt-2.5 sm:mt-5 pt-2 sm:pt-4 border-t border-black/8 flex items-center justify-between gap-2 px-0.5 sm:px-1">
         <span className="hidden sm:inline text-[11px] uppercase tracking-[0.16em] text-black/45">
           {product.fit}
         </span>
         <button
           type="button"
           onClick={() => addItem(product, product.sizes[0] || "One Size")}
-          className="pressable w-full sm:w-auto rounded-full bg-black px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white"
+          className="pressable w-full sm:w-auto rounded-full bg-black px-2.5 sm:px-4 py-1.5 sm:py-2 text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-white"
         >
           Order
         </button>
