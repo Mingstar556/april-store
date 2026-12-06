@@ -1,0 +1,184 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import gsap from "gsap";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { useBag } from "@/context/BagContext";
+
+const NAV_LINKS = [
+  { href: "/", label: "Showcase" },
+  { href: "/collections", label: "Collections" },
+  { href: "/atelier", label: "Atelier" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const { count } = useBag();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef(null);
+  const drawerRef = useRef(null);
+  const mobileLinksRef = useRef([]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!navRef.current) return;
+    gsap.fromTo(
+      navRef.current,
+      { y: -18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!drawerRef.current) return;
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+      gsap.fromTo(
+        drawerRef.current,
+        { opacity: 0, y: -16 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }
+      );
+      gsap.fromTo(
+        mobileLinksRef.current,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.06,
+          ease: "power3.out",
+          delay: 0.08,
+        }
+      );
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  return (
+    <>
+      <header
+        ref={navRef}
+        className="fixed inset-x-0 top-0 z-50 px-4 sm:px-8 transition-all duration-500"
+        style={{ paddingTop: "max(0.85rem, env(safe-area-inset-top))" }}
+      >
+        <nav
+          aria-label="Primary"
+          className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 sm:px-7 py-3 transition-all duration-500 ${
+            scrolled
+              ? "glass-surface shadow-editorial"
+              : "bg-white/60 backdrop-blur-md border border-black/5 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.08)]"
+          }`}
+        >
+          {/* Left Desktop Links */}
+          <div className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="group relative text-xs uppercase tracking-[0.22em] text-black/80 hover:text-black transition-colors py-1"
+                >
+                  {link.label}
+                  <span
+                    className={`absolute left-0 -bottom-0.5 h-[1px] bg-black transition-all duration-300 ${
+                      active ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            onClick={() => setMobileOpen((v) => !v)}
+            className="md:hidden pressable flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/80 text-black"
+          >
+            {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+          </button>
+
+          {/* Brand Logo: Just "April" */}
+          <Link
+            href="/"
+            className="font-editorial text-3xl sm:text-[34px] font-medium tracking-[-0.03em] text-black leading-none select-none"
+          >
+            April
+          </Link>
+
+          {/* Right Bag Pill */}
+          <div className="flex items-center gap-4">
+            <Link
+              href="/bag"
+              className="pressable flex items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
+            >
+              <ShoppingBag size={14} strokeWidth={1.75} />
+              <span>Bag</span>
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-[10px] font-semibold text-black px-1">
+                {count}
+              </span>
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile Full-Height Glass Drawer */}
+      {mobileOpen && (
+        <div
+          ref={drawerRef}
+          className="fixed inset-0 z-40 md:hidden glass-surface flex flex-col justify-between px-7 pb-10"
+          style={{
+            height: "100dvh",
+            paddingTop: "calc(5.5rem + env(safe-area-inset-top))",
+            paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))",
+          }}
+        >
+          <div className="flex flex-col gap-6 mt-6">
+            {[...NAV_LINKS, { href: "/bag", label: `Bag (${count})` }].map(
+              (item, idx) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  ref={(el) => {
+                    mobileLinksRef.current[idx] = el;
+                  }}
+                  onClick={() => setMobileOpen(false)}
+                  className="font-editorial text-4xl tracking-tight text-black border-b border-black/10 pb-4 flex items-center justify-between"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-xs font-sans uppercase tracking-[0.2em] text-black/45">
+                    0{idx + 1}
+                  </span>
+                </Link>
+              )
+            )}
+          </div>
+
+          <div className="border-t border-black/10 pt-5 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-black/55">
+            <span>April Tailoring</span>
+            <span>White &amp; Obsidian</span>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
