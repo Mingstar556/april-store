@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import CollectionsClient from "@/components/CollectionsClient";
-import { FALLBACK_PRODUCTS, fetchProductsFromBackend } from "@/lib/catalog";
+import { CollectionsSkeleton } from "@/components/Skeletons";
+import { fetchProductsFromBackend } from "@/lib/catalog";
 
 export const metadata = {
   title: "Collections — April",
@@ -23,14 +24,7 @@ async function CollectionsContent({ searchParams }) {
 
 export default function CollectionsPage({ searchParams }) {
   return (
-    <Suspense
-      fallback={
-        <CollectionsClient
-          initialProducts={FALLBACK_PRODUCTS}
-          initialCategory="all"
-        />
-      }
-    >
+    <Suspense fallback={<CollectionsSkeleton />}>
       <CollectionsContent searchParams={searchParams} />
     </Suspense>
   );

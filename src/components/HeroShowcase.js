@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MoveHorizontal } from "lucide-react";
 import { FALLBACK_PRODUCTS, formatPrice } from "@/lib/catalog";
 import { useBag } from "@/context/BagContext";
 
@@ -19,6 +19,8 @@ const HERO_SUITS = FALLBACK_PRODUCTS.filter((p) =>
 export default function HeroShowcase() {
   const { addItem } = useBag();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [imgLoaded, setImgLoaded] = useState(true);
+  const [bought, setBought] = useState(false);
   const directionRef = useRef(1);
   const modelWrapRef = useRef(null);
   const infoRef = useRef(null);
@@ -27,7 +29,9 @@ export default function HeroShowcase() {
   const activeSuit = HERO_SUITS[activeIndex];
 
   const selectSuit = (nextIndex, dir) => {
+    if (nextIndex === activeIndex) return;
     directionRef.current = dir;
+    setImgLoaded(false);
     setActiveIndex(nextIndex);
   };
 
@@ -41,15 +45,15 @@ export default function HeroShowcase() {
     if (modelWrapRef.current) {
       gsap.fromTo(
         modelWrapRef.current,
-        { x: dir * 40, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.85, ease: "power2.out" }
+        { x: dir * 32, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
       );
     }
     if (infoRef.current) {
       gsap.fromTo(
         infoRef.current,
-        { x: dir * 16, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.75, ease: "power2.out" }
+        { x: dir * 14, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }
       );
     }
   }, [activeIndex]);
@@ -63,32 +67,40 @@ export default function HeroShowcase() {
     swipeRef.current.dragging = false;
     const dx = e.clientX - swipeRef.current.startX;
     if (Math.abs(dx) > 48) {
-      // Swiping left (dx < 0) advances forward (dir = 1); swiping right goes back (dir = -1)
       stepSuit(dx < 0 ? 1 : -1);
     }
   };
 
+  const handleBuy = () => {
+    addItem(activeSuit, activeSuit.sizes[1] || activeSuit.sizes[0]);
+    setBought(true);
+    setTimeout(() => setBought(false), 1200);
+  };
+
   return (
-    <section className="relative min-h-[100svh] w-full bg-[#EFECE6] pt-18 pb-6 lg:pt-28 lg:pb-16 px-4 sm:px-8 flex items-center overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-center">
-        {/* LEFT: Short Description about the Suit */}
-        <div ref={infoRef} className="lg:col-span-4 order-2 lg:order-1">
-          <div className="inline-flex items-center gap-1.5 text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-black/55">
-            <span>
+    <section className="relative min-h-[100svh] w-full bg-[#EFECE6] pt-20 pb-8 lg:pt-28 lg:pb-16 px-4 sm:px-8 flex items-center justify-center overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
+        {/* LEFT: Short Description about the Suit (centered on mobile) */}
+        <div
+          ref={infoRef}
+          className="lg:col-span-4 order-2 lg:order-1 flex flex-col items-center text-center lg:items-start lg:text-left"
+        >
+          <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-black/55">
+            <span className="tabular-nums">
               0{activeIndex + 1} / 0{HERO_SUITS.length}
             </span>
             <span>&middot;</span>
             <span>{activeSuit.fit}</span>
           </div>
 
-          <h1 className="font-editorial mt-1 lg:mt-3 text-2xl sm:text-4xl lg:text-[52px] font-normal tracking-[-0.025em] leading-[1.02] text-black">
+          <h1 className="font-editorial mt-1.5 lg:mt-3 text-3xl sm:text-4xl lg:text-[52px] font-normal tracking-[-0.025em] leading-[1.04] text-black">
             {activeSuit.name}
           </h1>
 
           {/* Hand-drawn underline accent */}
           <svg
             viewBox="0 0 240 12"
-            className="hidden sm:block w-36 h-3 text-black/35 mt-3"
+            className="w-28 sm:w-36 h-3 text-black/35 mt-2 lg:mt-3"
             fill="none"
             aria-hidden="true"
           >
@@ -100,7 +112,7 @@ export default function HeroShowcase() {
             />
           </svg>
 
-          <p className="mt-1.5 lg:mt-4 text-[11px] sm:text-sm lg:text-base leading-relaxed text-black/70 max-w-sm line-clamp-2 lg:line-clamp-none">
+          <p className="mt-2 lg:mt-4 text-xs sm:text-sm lg:text-base leading-relaxed text-black/70 max-w-sm line-clamp-2 lg:line-clamp-none">
             {activeSuit.description}
           </p>
 
@@ -115,38 +127,43 @@ export default function HeroShowcase() {
           </div>
         </div>
 
-        {/* MIDDLE: Larger Borderless Model with Spaced Left/Right Arrows */}
+        {/* MIDDLE: Borderless Model with Spaced Left/Right Arrows */}
         <div className="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
-          <div className="relative flex items-center justify-center gap-2 sm:gap-5 w-full">
+          <div className="relative flex items-center justify-center gap-2.5 sm:gap-5 w-full">
             <button
               type="button"
               onClick={() => stepSuit(-1)}
               aria-label="Previous suit"
-              className="pressable z-10 flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white transition-colors duration-300"
+              className="pressable z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white"
             >
-              <ArrowLeft size={14} strokeWidth={1.5} />
+              <ArrowLeft size={15} strokeWidth={1.5} />
             </button>
 
             <div
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
               style={{ touchAction: "pan-y" }}
-              className="relative w-full max-w-[180px] sm:max-w-[320px] lg:max-w-[450px] cursor-grab active:cursor-grabbing select-none"
+              className="relative w-full max-w-[210px] sm:max-w-[310px] lg:max-w-[440px] cursor-grab active:cursor-grabbing select-none"
             >
-              {/* Large soft shadow backdrop behind the character */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 lg:-inset-7 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.38)_0%,rgba(10,10,10,0.14)_48%,transparent_76%)] blur-2xl"
+                className="pointer-events-none absolute -inset-4 lg:-inset-7 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(10,10,10,0.34)_0%,rgba(10,10,10,0.12)_48%,transparent_76%)] blur-2xl"
               />
 
               <div
                 ref={modelWrapRef}
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] lg:rounded-[28px] shadow-[0_36px_70px_-20px_rgba(0,0,0,0.42)]"
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] lg:rounded-[28px] bg-[#E5E1D8] shadow-[0_36px_70px_-20px_rgba(0,0,0,0.42)]"
               >
+                {!imgLoaded && (
+                  <div className="absolute inset-0 skeleton" aria-hidden="true" />
+                )}
                 <img
                   src={activeSuit.image}
                   alt={activeSuit.name}
-                  className="h-full w-full object-cover object-top"
+                  onLoad={() => setImgLoaded(true)}
+                  className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
+                    imgLoaded ? "opacity-100" : "opacity-0"
+                  }`}
                   draggable={false}
                 />
               </div>
@@ -156,21 +173,21 @@ export default function HeroShowcase() {
               type="button"
               onClick={() => stepSuit(1)}
               aria-label="Next suit"
-              className="pressable z-10 flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white transition-colors duration-300"
+              className="pressable z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#FAF9F6] text-black/80 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.2)] hover:bg-black hover:text-white"
             >
-              <ArrowRight size={14} strokeWidth={1.5} />
+              <ArrowRight size={15} strokeWidth={1.5} />
             </button>
           </div>
         </div>
 
-        {/* RIGHT: 4 Small Square Preview Boxes + Price + Buy Button */}
-        <div className="lg:col-span-3 order-3 flex flex-col justify-center lg:pl-2">
+        {/* RIGHT: 4 Small Square Preview Boxes + Centered Price & Buy Button */}
+        <div className="lg:col-span-3 order-3 flex flex-col items-center justify-center text-center lg:pl-2">
           <p className="hidden lg:block text-[11px] uppercase tracking-[0.22em] text-black/45 mb-3">
             Next Silhouettes
           </p>
 
           {/* 4 Small Square Boxes */}
-          <div className="grid grid-cols-4 lg:grid-cols-2 gap-2 lg:gap-3 w-full lg:max-w-[260px]">
+          <div className="grid grid-cols-4 lg:grid-cols-2 gap-2.5 lg:gap-3 w-full max-w-[260px] mx-auto">
             {HERO_SUITS.map((suit, idx) => {
               const isCurrent = idx === activeIndex;
               const dir = idx >= activeIndex ? 1 : -1;
@@ -180,9 +197,9 @@ export default function HeroShowcase() {
                   type="button"
                   onClick={() => selectSuit(idx, dir)}
                   aria-label={`View ${suit.name}`}
-                  className={`pressable group relative aspect-square overflow-hidden rounded-xl lg:rounded-2xl border transition-all ${
+                  className={`pressable group relative aspect-square overflow-hidden rounded-xl lg:rounded-2xl border transition-all duration-200 ${
                     isCurrent
-                      ? "border-black ring-2 ring-black/80 shadow-editorial"
+                      ? "border-black ring-2 ring-black/80 shadow-editorial scale-[1.02]"
                       : "border-black/10 opacity-65 hover:opacity-100"
                   }`}
                 >
@@ -196,30 +213,35 @@ export default function HeroShowcase() {
             })}
           </div>
 
-          {/* Price + Buy Button below the 4 boxes */}
-          <div className="mt-3.5 lg:mt-7 w-full lg:max-w-[260px] border-t border-black/10 pt-3 lg:pt-5">
-            <div className="flex items-baseline justify-between mb-2.5 lg:mb-4">
-              <span className="text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-black/50">
+          {/* Price + Centered Buy Button */}
+          <div className="mt-4 lg:mt-7 w-full max-w-[260px] mx-auto border-t border-black/10 pt-3.5 lg:pt-5 flex flex-col items-center">
+            <div className="flex w-full items-baseline justify-between mb-3 lg:mb-4">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-black/50">
                 Price
               </span>
-              <span className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-medium text-black leading-none">
+              <span className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-medium text-black leading-none tabular-nums">
                 {formatPrice(activeSuit.price_cents)}
               </span>
             </div>
 
             <button
               type="button"
-              onClick={() =>
-                addItem(activeSuit, activeSuit.sizes[1] || activeSuit.sizes[0])
-              }
-              className="pressable hover-lift w-full rounded-full bg-black py-2.5 sm:py-3.5 lg:py-4 text-[10px] sm:text-xs uppercase tracking-[0.22em] font-medium text-white shadow-[0_20px_40px_-14px_rgba(0,0,0,0.5)]"
+              onClick={handleBuy}
+              className="pressable hover-lift inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-black py-3 sm:py-3.5 lg:py-4 text-xs uppercase tracking-[0.22em] font-medium text-white shadow-[0_20px_40px_-14px_rgba(0,0,0,0.45)] hover:bg-black/90"
             >
-              Buy
+              {bought ? (
+                <>
+                  <Check size={14} strokeWidth={2.2} />
+                  <span>Added to Cart</span>
+                </>
+              ) : (
+                "Buy"
+              )}
             </button>
 
             <Link
               href={`/product/${activeSuit.slug}`}
-              className="mt-2 lg:mt-3 block text-center text-[10px] lg:text-[11px] uppercase tracking-[0.18em] text-black/55 hover:text-black"
+              className="pressable mt-2.5 lg:mt-3 inline-flex items-center justify-center py-1 text-[11px] uppercase tracking-[0.18em] text-black/55 hover:text-black"
             >
               View Sizing &amp; Details &rarr;
             </Link>

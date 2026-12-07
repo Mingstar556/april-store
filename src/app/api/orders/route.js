@@ -29,6 +29,7 @@ export async function POST(request) {
           status: "confirmed-local",
           total_cents: totalCents,
           customer_name: body.customer_name || "Client",
+          telegram_phone: body.telegram_phone || "",
           items_count: (body.items || []).reduce((s, i) => s + i.quantity, 0),
         },
       },

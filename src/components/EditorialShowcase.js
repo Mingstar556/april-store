@@ -61,14 +61,14 @@ export default function EditorialShowcase({ featuredProducts }) {
 
   return (
     <div ref={containerRef}>
-      {/* Band 1: Dark Obsidian Editorial Section (Varied Background) */}
+      {/* Band 1: Dark Obsidian Editorial Section */}
       <section className="w-full bg-[#0A0A0A] text-white py-14 sm:py-24 px-4 sm:px-8 reveal-up">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left">
             <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-white/50">
               The April Philosophy
             </p>
-            <h2 className="font-editorial mt-3 sm:mt-4 text-2xl sm:text-4xl lg:text-6xl leading-[1.05]">
+            <h2 className="font-editorial mt-3 sm:mt-4 text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">
               White light. Black wool. Nothing left to distract.
             </h2>
             <p className="mt-4 sm:mt-6 text-xs sm:text-base leading-relaxed text-white/70 max-w-xl">
@@ -78,7 +78,7 @@ export default function EditorialShowcase({ featuredProducts }) {
             </p>
 
             {/* Box Metrics */}
-            <div className="mt-6 sm:mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg">
+            <div className="mt-6 sm:mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-lg">
               {[
                 { label: "Canvas", value: "Horsehair" },
                 { label: "Cloth", value: "Super 150s" },
@@ -86,7 +86,7 @@ export default function EditorialShowcase({ featuredProducts }) {
               ].map((box) => (
                 <div
                   key={box.label}
-                  className="rounded-xl sm:rounded-2xl border border-white/15 bg-white/5 p-2.5 sm:p-4"
+                  className="rounded-xl sm:rounded-2xl border border-white/15 bg-white/5 p-2.5 sm:p-4 text-center lg:text-left transition-colors duration-200 hover:bg-white/10"
                 >
                   <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white/50">
                     {box.label}
@@ -101,7 +101,7 @@ export default function EditorialShowcase({ featuredProducts }) {
             <div className="mt-7 sm:mt-9">
               <Link
                 href="/atelier"
-                className="pressable inline-flex items-center gap-3 rounded-full bg-white px-5 py-2.5 sm:px-7 sm:py-3.5 text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium text-black"
+                className="pressable inline-flex min-h-[44px] items-center justify-center gap-3 rounded-full bg-white px-6 py-3 sm:px-7 sm:py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium text-black hover:bg-white/90"
               >
                 Enter the Atelier &rarr;
               </Link>
@@ -114,14 +114,14 @@ export default function EditorialShowcase({ featuredProducts }) {
                 <img
                   src="/images/tuxedo-model.jpg"
                   alt="April Tuxedo Tailoring"
-                  className="aspect-[3/4] w-full object-cover object-top"
+                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
                 />
               </div>
               <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 mt-5 sm:mt-8">
                 <img
                   src="/images/shirt-tie-model.jpg"
                   alt="April Crisp White Shirt and Silk Tie"
-                  className="aspect-[3/4] w-full object-cover object-top"
+                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -132,18 +132,18 @@ export default function EditorialShowcase({ featuredProducts }) {
       {/* Band 2: Pure White Wardrobe Architecture Boxes */}
       <section className="w-full bg-white py-14 sm:py-24 px-4 sm:px-8 reveal-up">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-8 sm:mb-12">
+          <div className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:text-left justify-between gap-2 sm:gap-4 mb-8 sm:mb-12">
             <div>
               <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-black/45">
                 Wardrobe Architecture
               </p>
-              <h2 className="font-editorial mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-5xl text-black">
+              <h2 className="font-editorial mt-1.5 sm:mt-2 text-3xl sm:text-4xl lg:text-5xl text-black">
                 Built in three chapters.
               </h2>
             </div>
             <Link
               href="/collections"
-              className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-black/70 hover:text-black"
+              className="pressable inline-flex items-center py-1 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-black/70 hover:text-black"
             >
               Explore Full Catalog &rarr;
             </Link>
@@ -154,7 +154,7 @@ export default function EditorialShowcase({ featuredProducts }) {
               <Link
                 key={pillar.number}
                 href={pillar.href}
-                className="group pressable hover-lift rounded-2xl sm:rounded-[28px] border border-black/10 bg-white p-3 sm:p-5 shadow-editorial flex flex-col justify-between"
+                className="group pressable hover-lift last:col-span-2 md:last:col-span-1 rounded-2xl sm:rounded-[28px] border border-black/10 bg-white p-3 sm:p-5 shadow-editorial flex flex-col justify-between"
               >
                 <div>
                   <div className="overflow-hidden rounded-xl sm:rounded-[20px] bg-[#F4F3EF] mb-3 sm:mb-5">
@@ -164,17 +164,17 @@ export default function EditorialShowcase({ featuredProducts }) {
                       className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.24em] text-black/40">
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-black/40">
                     {pillar.number}
                   </span>
-                  <h3 className="font-editorial mt-1 sm:mt-2 text-base sm:text-2xl lg:text-3xl text-black">
+                  <h3 className="font-editorial mt-1 sm:mt-2 text-lg sm:text-2xl lg:text-3xl text-black">
                     {pillar.title}
                   </h3>
                   <p className="hidden sm:block mt-2.5 text-sm leading-relaxed text-black/60">
                     {pillar.copy}
                   </p>
                 </div>
-                <span className="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-black/8 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-black">
+                <span className="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-black/8 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-black">
                   View &rarr;
                 </span>
               </Link>
@@ -183,27 +183,27 @@ export default function EditorialShowcase({ featuredProducts }) {
         </div>
       </section>
 
-      {/* Band 3: Soft Stone Featured Products Grid */}
+      {/* Band 3: Soft Stone Featured Products Grid (Taobao-style staggered 2-col on mobile) */}
       <section className="w-full bg-[#F6F5F1] py-14 sm:py-24 px-4 sm:px-8 reveal-up">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+          <div className="mb-8 sm:mb-12 flex flex-col items-center text-center sm:flex-row sm:items-end sm:text-left justify-between gap-3 sm:gap-4">
             <div>
               <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-black/45">
                 Selected Works
               </p>
-              <h2 className="font-editorial mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-5xl text-black">
+              <h2 className="font-editorial mt-1.5 sm:mt-2 text-3xl sm:text-4xl lg:text-5xl text-black">
                 Suits, Shirts, Ties &amp; Loafers
               </h2>
             </div>
             <Link
               href="/collections"
-              className="pressable self-start sm:self-auto rounded-full border border-black/15 bg-white px-4 py-2 sm:px-6 sm:py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-black"
+              className="pressable inline-flex min-h-[40px] items-center justify-center rounded-full border border-black/15 bg-white px-5 py-2 sm:px-6 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-black hover:border-black/40"
             >
               View All 8 Pieces
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8 pb-8 lg:pb-0 [&>*:nth-child(even)]:translate-y-5 sm:[&>*:nth-child(even)]:translate-y-7 lg:[&>*:nth-child(even)]:translate-y-0">
             {featuredProducts.slice(0, 6).map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}

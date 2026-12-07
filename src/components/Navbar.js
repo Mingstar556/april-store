@@ -92,7 +92,7 @@ export default function Navbar() {
               type="button"
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden pressable flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/85 text-black"
+              className="md:hidden pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/85 text-black"
             >
               {mobileOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -131,11 +131,14 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCart}
-              className="pressable flex items-center gap-1.5 sm:gap-2 rounded-full bg-black px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium tracking-[0.14em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
+              className="pressable flex min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-full bg-black px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
             >
               <ShoppingCart size={13} strokeWidth={1.75} />
               <span>Cart</span>
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-[10px] font-semibold text-black px-1">
+              <span
+                key={count}
+                className="animate-badge-pop inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-[10px] font-semibold text-black px-1 tabular-nums"
+              >
                 {count}
               </span>
             </button>

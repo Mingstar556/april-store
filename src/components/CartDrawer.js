@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
@@ -10,39 +10,63 @@ import { formatPrice } from "@/lib/catalog";
 export default function CartDrawer() {
   const { items, count, totalCents, isOpen, closeCart, updateQuantity } =
     useBag();
+  const [rendered, setRendered] = useState(isOpen);
   const backdropRef = useRef(null);
   const panelRef = useRef(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  if (isOpen && !rendered) {
+    setRendered(true);
+  }
 
-    if (backdropRef.current && panelRef.current) {
+  useEffect(() => {
+    if (!rendered) return;
+    const backdrop = backdropRef.current;
+    const panel = panelRef.current;
+    if (!backdrop || !panel) return;
+
+    gsap.killTweensOf([backdrop, panel]);
+
+    if (isOpen) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
       gsap.fromTo(
-        backdropRef.current,
+        backdrop,
         { opacity: 0 },
-        { opacity: 1, duration: 0.28, ease: "power2.out" }
+        { opacity: 1, duration: 0.24, ease: "power2.out" }
       );
       gsap.fromTo(
-        panelRef.current,
+        panel,
         { x: "100%" },
-        { x: "0%", duration: 0.42, ease: "power3.out" }
+        { x: "0%", duration: 0.36, ease: "power3.out" }
       );
+
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") closeCart();
+      };
+      window.addEventListener("keydown", onKeyDown);
+
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener("keydown", onKeyDown);
+      };
     }
 
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") closeCart();
-    };
-    window.addEventListener("keydown", onKeyDown);
+    // Slide back to the right when closing
+    gsap.to(backdrop, {
+      opacity: 0,
+      duration: 0.24,
+      ease: "power2.inOut",
+    });
+    gsap.to(panel, {
+      x: "100%",
+      duration: 0.32,
+      ease: "power3.in",
+      onComplete: () => setRendered(false),
+    });
+  }, [isOpen, rendered, closeCart]);
 
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen, closeCart]);
-
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -54,19 +78,20 @@ export default function CartDrawer() {
         aria-hidden="true"
       />
 
-      {/* Slide-in Cart Panel */}
+      {/* Slide-in / Slide-out Cart Panel */}
       <aside
         ref={panelRef}
         role="dialog"
+        aria-modal="true"
         aria-label="Shopping Cart"
-        className="relative z-10 flex w-full max-w-md flex-col bg-white shadow-float border-l border-black/10"
+        className="relative z-10 flex w-full max-w-md flex-col bg-white shadow-float border-l border-black/10 will-change-transform"
         style={{
           height: "100dvh",
           paddingTop: "env(safe-area-inset-top)",
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
-        <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-black/10 px-5 sm:px-6 py-4 sm:py-5">
           <div className="flex items-center gap-2.5">
             <ShoppingCart size={17} strokeWidth={1.75} />
             <h2 className="font-editorial text-2xl text-black">
@@ -77,13 +102,13 @@ export default function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Close cart"
-            className="pressable flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-black"
+            className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-black hover:bg-black hover:text-white"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 sm:py-6">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <p className="font-editorial text-3xl text-black">
@@ -95,29 +120,29 @@ export default function CartDrawer() {
               <Link
                 href="/collections"
                 onClick={closeCart}
-                className="pressable mt-6 rounded-full bg-black px-7 py-3 text-xs uppercase tracking-[0.2em] text-white"
+                className="pressable mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-black px-7 py-3 text-xs uppercase tracking-[0.2em] text-white"
               >
                 Explore Collections
               </Link>
             </div>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {items.map((item) => (
                 <div
                   key={`${item.slug}-${item.size}`}
-                  className="flex gap-4 rounded-2xl border border-black/10 bg-[#FAFAFA] p-4"
+                  className="flex gap-4 rounded-2xl border border-black/10 bg-[#FAFAFA] p-3.5 sm:p-4 transition-colors duration-200 hover:border-black/20"
                 >
                   <img
                     src={item.image}
                     alt={item.name}
                     className="h-24 w-20 rounded-xl object-cover object-top border border-black/5 bg-white shrink-0"
                   />
-                  <div className="flex flex-1 flex-col justify-between">
+                  <div className="flex flex-1 flex-col justify-between min-w-0">
                     <div>
                       <Link
                         href={`/product/${item.slug}`}
                         onClick={closeCart}
-                        className="font-editorial text-xl text-black leading-snug hover:underline"
+                        className="font-editorial text-lg sm:text-xl text-black leading-snug hover:underline line-clamp-1"
                       >
                         {item.name}
                       </Link>
@@ -127,18 +152,18 @@ export default function CartDrawer() {
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-black/15 bg-white px-1.5 py-0.5">
+                      <div className="inline-flex items-center rounded-full border border-black/15 bg-white px-1 py-0.5">
                         <button
                           type="button"
                           aria-label="Decrease quantity"
                           onClick={() =>
                             updateQuantity(item.slug, item.size, -1)
                           }
-                          className="pressable p-1.5 text-black"
+                          className="pressable flex h-8 w-8 items-center justify-center rounded-full text-black hover:bg-black/5"
                         >
                           <Minus size={12} />
                         </button>
-                        <span className="w-6 text-center text-xs font-medium">
+                        <span className="w-6 text-center text-xs font-medium tabular-nums">
                           {item.quantity}
                         </span>
                         <button
@@ -147,13 +172,13 @@ export default function CartDrawer() {
                           onClick={() =>
                             updateQuantity(item.slug, item.size, 1)
                           }
-                          className="pressable p-1.5 text-black"
+                          className="pressable flex h-8 w-8 items-center justify-center rounded-full text-black hover:bg-black/5"
                         >
                           <Plus size={12} />
                         </button>
                       </div>
 
-                      <span className="text-sm font-medium text-black">
+                      <span className="text-sm font-medium text-black tabular-nums">
                         {formatPrice(item.price_cents * item.quantity)}
                       </span>
                     </div>
@@ -165,19 +190,19 @@ export default function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-black/10 bg-white px-6 py-5">
+          <div className="border-t border-black/10 bg-white px-5 sm:px-6 py-4 sm:py-5">
             <div className="flex items-baseline justify-between mb-4">
               <span className="text-xs uppercase tracking-[0.2em] text-black/50">
                 Subtotal
               </span>
-              <span className="font-editorial text-3xl text-black">
+              <span className="font-editorial text-3xl text-black tabular-nums">
                 {formatPrice(totalCents)}
               </span>
             </div>
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="pressable hover-lift flex w-full items-center justify-center rounded-full bg-black py-4 text-xs uppercase tracking-[0.2em] font-medium text-white shadow-editorial"
+              className="pressable hover-lift flex min-h-[48px] w-full items-center justify-center rounded-full bg-black py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-white shadow-editorial"
             >
               Proceed to Checkout &rarr;
             </Link>

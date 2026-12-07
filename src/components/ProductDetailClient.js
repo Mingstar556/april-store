@@ -18,11 +18,11 @@ export default function ProductDetailClient({ product }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F5F1] pt-28 pb-20 px-4 sm:px-8">
+    <div className="min-h-screen bg-[#F6F5F1] pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/collections"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-black/55 hover:text-black mb-8"
+          className="pressable inline-flex items-center gap-2 py-1 text-xs uppercase tracking-[0.2em] text-black/55 hover:text-black mb-6 sm:mb-8"
         >
           <ArrowLeft size={14} />
           Back to Collections

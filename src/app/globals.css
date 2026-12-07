@@ -64,23 +64,82 @@ body {
   user-select: none;
   touch-action: manipulation;
   transition:
-    transform 140ms var(--ease-out-expo),
-    box-shadow 260ms var(--ease-out-expo),
-    background-color 200ms ease,
-    border-color 200ms ease;
+    transform 160ms var(--ease-out-expo),
+    box-shadow 240ms var(--ease-out-expo),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
 }
 
 .pressable:active {
-  transform: scale(0.97);
+  transform: scale(0.965);
+}
+
+.pressable:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hover-lift:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow:
-      0 44px 100px -26px rgba(0, 0, 0, 0.2),
-      0 14px 36px -12px rgba(0, 0, 0, 0.09);
+      0 36px 84px -24px rgba(0, 0, 0, 0.18),
+      0 12px 30px -10px rgba(0, 0, 0, 0.08);
   }
+}
+
+/* Minimal luxury skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eceae4 0%,
+    #f5f4f0 45%,
+    #f5f4f0 55%,
+    #eceae4 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s var(--ease-out-expo) infinite;
+}
+
+.skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s var(--ease-out-expo) infinite;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 260ms var(--ease-out-expo);
 }
 
 /* Prevent iOS Safari input focus zoom */
