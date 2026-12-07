@@ -161,6 +161,7 @@ export default function HeroShowcase() {
                   src={activeSuit.image}
                   alt={activeSuit.name}
                   onLoad={() => setImgLoaded(true)}
+                  onError={() => setImgLoaded(true)}
                   className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
                     imgLoaded ? "opacity-100" : "opacity-0"
                   }`}

@@ -75,6 +75,12 @@ export function BagProvider({ children }) {
     );
   };
 
+  const removeItem = (slug, size) => {
+    setItems((prev) =>
+      prev.filter((i) => !(i.slug === slug && i.size === size))
+    );
+  };
+
   const clearBag = () => setItems([]);
 
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
@@ -94,6 +100,7 @@ export function BagProvider({ children }) {
         closeCart,
         addItem,
         updateQuantity,
+        removeItem,
         clearBag,
       }}
     >

@@ -30,6 +30,7 @@ export async function POST(request) {
           total_cents: totalCents,
           customer_name: body.customer_name || "Client",
           telegram_phone: body.telegram_phone || "",
+          payment_method: body.payment_method || "COD",
           items_count: (body.items || []).reduce((s, i) => s + i.quantity, 0),
         },
       },

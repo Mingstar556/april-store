@@ -2,10 +2,39 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Banknote, Landmark, Lock } from "lucide-react";
 import { useBag } from "@/context/BagContext";
 import { formatPrice } from "@/lib/catalog";
 
-const CHECKOUT_FIELDS = [
+const CAMBODIA_PROVINCES = [
+  "Phnom Penh",
+  "Banteay Meanchey",
+  "Battambang",
+  "Kampong Cham",
+  "Kampong Chhnang",
+  "Kampong Speu",
+  "Kampong Thom",
+  "Kampot",
+  "Kandal",
+  "Kep",
+  "Koh Kong",
+  "Kratie",
+  "Mondulkiri",
+  "Oddar Meanchey",
+  "Pailin",
+  "Preah Sihanouk",
+  "Preah Vihear",
+  "Prey Veng",
+  "Pursat",
+  "Ratanakiri",
+  "Siem Reap",
+  "Stung Treng",
+  "Svay Rieng",
+  "Takeo",
+  "Tboung Khmum",
+];
+
+const CONTACT_FIELDS = [
   {
     name: "customer_name",
     label: "Full Name",
@@ -21,20 +50,6 @@ const CHECKOUT_FIELDS = [
     autoComplete: "tel",
     placeholder: "+855 12 345 678",
   },
-  {
-    name: "shipping_address",
-    label: "Street Address",
-    type: "text",
-    autoComplete: "street-address",
-    placeholder: "House / Street / District",
-  },
-  {
-    name: "city",
-    label: "City",
-    type: "text",
-    autoComplete: "address-level2",
-    placeholder: "Phnom Penh",
-  },
 ];
 
 export default function CheckoutPage() {
@@ -43,11 +58,22 @@ export default function CheckoutPage() {
     customer_name: "",
     telegram_phone: "",
     shipping_address: "",
-    city: "",
+    city: "Phnom Penh",
+    payment_method: "COD",
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState(null);
+
+  const isPhnomPenh = form.city === "Phnom Penh";
+
+  const handleProvinceChange = (nextCity) => {
+    setForm((prev) => ({
+      ...prev,
+      city: nextCity,
+      payment_method: nextCity === "Phnom Penh" ? prev.payment_method : "ABA",
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -61,6 +87,7 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          payment_method: isPhnomPenh ? form.payment_method : "ABA",
           items: items.map((i) => ({
             product_slug: i.slug,
             size: i.size,
@@ -96,7 +123,7 @@ export default function CheckoutPage() {
           <p className="mt-4 text-sm text-black/65 leading-relaxed">
             Thank you, {confirmation.customer_name}. Your April pieces (
             {confirmation.items_count}) totaling{" "}
-            {formatPrice(confirmation.total_cents)} are now scheduled for
+            {formatPrice(confirmation.total_cents)} ({confirmation.payment_method || "COD"}) are now scheduled for
             preparation.
           </p>
           <Link
@@ -117,7 +144,7 @@ export default function CheckoutPage() {
           Private Checkout
         </p>
         <h1 className="font-editorial mt-2 sm:mt-3 text-4xl sm:text-5xl text-black">
-          Delivery Details
+          Delivery &amp; Payment
         </h1>
       </div>
 
@@ -141,36 +168,181 @@ export default function CheckoutPage() {
           onSubmit={handleSubmit}
           className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8"
         >
-          <div className="lg:col-span-7 rounded-[28px] sm:rounded-[32px] border border-black/8 bg-white p-6 sm:p-10 shadow-editorial space-y-5">
-            {CHECKOUT_FIELDS.map((field) => (
-              <div key={field.name}>
+          <div className="lg:col-span-7 space-y-6">
+            {/* Contact Details */}
+            <div className="rounded-[28px] sm:rounded-[32px] border border-black/8 bg-white p-6 sm:p-9 shadow-editorial space-y-5">
+              <h2 className="font-editorial text-2xl text-black">
+                Client Contact
+              </h2>
+              {CONTACT_FIELDS.map((field) => (
+                <div key={field.name}>
+                  <label
+                    htmlFor={field.name}
+                    className="block text-[11px] uppercase tracking-[0.2em] text-black/55 mb-2"
+                  >
+                    {field.label}
+                  </label>
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    required
+                    type={field.type}
+                    inputMode={field.inputMode}
+                    autoComplete={field.autoComplete}
+                    placeholder={field.placeholder}
+                    value={form[field.name]}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        [field.name]: e.target.value,
+                      }))
+                    }
+                    className="min-h-[48px] w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-black placeholder:text-black/30 outline-none focus:border-black transition-colors duration-200"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Dedicated Delivery Address Section */}
+            <div className="rounded-[28px] sm:rounded-[32px] border border-black/8 bg-white p-6 sm:p-9 shadow-editorial space-y-5">
+              <h2 className="font-editorial text-2xl text-black">
+                Delivery Address
+              </h2>
+
+              <div>
                 <label
-                  htmlFor={field.name}
+                  htmlFor="city"
                   className="block text-[11px] uppercase tracking-[0.2em] text-black/55 mb-2"
                 >
-                  {field.label}
+                  City / Province (Cambodia)
+                </label>
+                <select
+                  id="city"
+                  name="city"
+                  required
+                  value={form.city}
+                  onChange={(e) => handleProvinceChange(e.target.value)}
+                  className="min-h-[48px] w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-black outline-none focus:border-black transition-colors duration-200"
+                >
+                  {CAMBODIA_PROVINCES.map((province) => (
+                    <option key={province} value={province}>
+                      {province}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="shipping_address"
+                  className="block text-[11px] uppercase tracking-[0.2em] text-black/55 mb-2"
+                >
+                  Street Address
                 </label>
                 <input
-                  id={field.name}
-                  name={field.name}
+                  id="shipping_address"
+                  name="shipping_address"
                   required
-                  type={field.type}
-                  inputMode={field.inputMode}
-                  autoComplete={field.autoComplete}
-                  placeholder={field.placeholder}
-                  value={form[field.name]}
+                  type="text"
+                  autoComplete="street-address"
+                  placeholder="House, Street, Sangkat / Khan"
+                  value={form.shipping_address}
                   onChange={(e) =>
                     setForm((prev) => ({
                       ...prev,
-                      [field.name]: e.target.value,
+                      shipping_address: e.target.value,
                     }))
                   }
                   className="min-h-[48px] w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-black placeholder:text-black/30 outline-none focus:border-black transition-colors duration-200"
                 />
               </div>
-            ))}
+            </div>
 
-            {error && <p className="text-sm text-red-700">{error}</p>}
+            {/* Dedicated Payment Method Section */}
+            <div className="rounded-[28px] sm:rounded-[32px] border border-black/8 bg-white p-6 sm:p-9 shadow-editorial space-y-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="font-editorial text-2xl text-black">
+                  Payment Method
+                </h2>
+                {!isPhnomPenh && (
+                  <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-black/55">
+                    <Lock size={12} /> Provinces: ABA Only
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  disabled={!isPhnomPenh}
+                  onClick={() =>
+                    setForm((prev) => ({ ...prev, payment_method: "COD" }))
+                  }
+                  className={`pressable flex min-h-[64px] items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${
+                    !isPhnomPenh
+                      ? "border-black/8 bg-black/[0.03] text-black/35 cursor-not-allowed"
+                      : form.payment_method === "COD"
+                      ? "border-black bg-black text-white shadow-editorial"
+                      : "border-black/15 bg-white text-black hover:border-black/40"
+                  }`}
+                >
+                  <div>
+                    <span className="block text-xs uppercase tracking-[0.18em] font-medium">
+                      COD
+                    </span>
+                    <span
+                      className={`mt-0.5 block text-[11px] ${
+                        !isPhnomPenh
+                          ? "text-black/35"
+                          : form.payment_method === "COD"
+                          ? "text-white/70"
+                          : "text-black/55"
+                      }`}
+                    >
+                      Cash on Delivery
+                    </span>
+                  </div>
+                  {!isPhnomPenh ? <Lock size={16} /> : <Banknote size={18} />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm((prev) => ({ ...prev, payment_method: "ABA" }))
+                  }
+                  className={`pressable flex min-h-[64px] items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${
+                    form.payment_method === "ABA"
+                      ? "border-black bg-black text-white shadow-editorial"
+                      : "border-black/15 bg-white text-black hover:border-black/40"
+                  }`}
+                >
+                  <div>
+                    <span className="block text-xs uppercase tracking-[0.18em] font-medium">
+                      ABA
+                    </span>
+                    <span
+                      className={`mt-0.5 block text-[11px] ${
+                        form.payment_method === "ABA"
+                          ? "text-white/70"
+                          : "text-black/55"
+                      }`}
+                    >
+                      ABA Pay / Transfer
+                    </span>
+                  </div>
+                  <Landmark size={18} />
+                </button>
+              </div>
+
+              {!isPhnomPenh && (
+                <p className="text-xs text-black/55">
+                  Cash on Delivery is locked outside Phnom Penh. Orders to{" "}
+                  {form.city} are paid via ABA.
+                </p>
+              )}
+
+              {error && <p className="text-sm text-red-700">{error}</p>}
+            </div>
           </div>
 
           <div className="lg:col-span-5 rounded-[28px] sm:rounded-[32px] border border-black/8 bg-white p-6 sm:p-9 shadow-editorial h-fit">

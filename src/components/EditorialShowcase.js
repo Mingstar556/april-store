@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Search, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,6 +35,19 @@ const CHAPTER_BOXES = [
 
 export default function EditorialShowcase({ featuredProducts }) {
   const containerRef = useRef(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return featuredProducts.slice(0, 6);
+    return featuredProducts.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        (p.subtitle && p.subtitle.toLowerCase().includes(q)) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.fit && p.fit.toLowerCase().includes(q))
+    );
+  }, [featuredProducts, searchQuery]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -203,11 +217,53 @@ export default function EditorialShowcase({ featuredProducts }) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8 pb-8 lg:pb-0 [&>*:nth-child(even)]:translate-y-5 sm:[&>*:nth-child(even)]:translate-y-7 lg:[&>*:nth-child(even)]:translate-y-0">
-            {featuredProducts.slice(0, 6).map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
+          <div className="mb-6 sm:mb-8 max-w-md mx-auto sm:mx-0">
+            <div className="relative flex items-center">
+              <Search
+                size={15}
+                className="pointer-events-none absolute left-4 text-black/40"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search selected works..."
+                aria-label="Search selected works"
+                className="min-h-[44px] w-full rounded-full border border-black/12 bg-white pl-10 pr-10 py-2.5 text-sm text-black placeholder:text-black/40 outline-none focus:border-black transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="pressable absolute right-2 flex h-8 w-8 items-center justify-center rounded-full text-black/45 hover:bg-black/5 hover:text-black"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
           </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="rounded-3xl border border-black/8 bg-white p-10 text-center shadow-editorial">
+              <p className="font-editorial text-2xl text-black">
+                No matching pieces found.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="pressable mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full bg-black px-6 py-2 text-xs uppercase tracking-[0.18em] text-white"
+              >
+                Clear Search
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8 pb-8 lg:pb-0 [&>*:nth-child(even)]:translate-y-5 sm:[&>*:nth-child(even)]:translate-y-7 lg:[&>*:nth-child(even)]:translate-y-0">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

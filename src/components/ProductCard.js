@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { CATEGORY_LABELS, formatPrice } from "@/lib/catalog";
@@ -10,6 +10,13 @@ export default function ProductCard({ product }) {
   const { addItem } = useBag();
   const [imgLoaded, setImgLoaded] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, [product.image]);
 
   const handleOrder = () => {
     addItem(product, product.sizes[0] || "One Size");
@@ -28,9 +35,11 @@ export default function ProductCard({ product }) {
             <div className="absolute inset-0 skeleton" aria-hidden="true" />
           )}
           <img
+            ref={imgRef}
             src={product.image}
             alt={product.name}
             onLoad={() => setImgLoaded(true)}
+            onError={() => setImgLoaded(true)}
             className={`h-full w-full object-cover object-top transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.03] ${
               imgLoaded ? "opacity-100" : "opacity-0"
             }`}

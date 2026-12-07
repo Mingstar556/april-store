@@ -3,13 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { Minus, Plus, ShoppingCart, X } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { useBag } from "@/context/BagContext";
 import { formatPrice } from "@/lib/catalog";
 
 export default function CartDrawer() {
-  const { items, count, totalCents, isOpen, closeCart, updateQuantity } =
-    useBag();
+  const {
+    items,
+    count,
+    totalCents,
+    isOpen,
+    closeCart,
+    updateQuantity,
+    removeItem,
+    clearBag,
+  } = useBag();
   const [rendered, setRendered] = useState(isOpen);
   const backdropRef = useRef(null);
   const panelRef = useRef(null);
@@ -98,14 +106,25 @@ export default function CartDrawer() {
               Cart ({count})
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={closeCart}
-            aria-label="Close cart"
-            className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-black hover:bg-black hover:text-white"
-          >
-            <X size={16} />
-          </button>
+          <div className="flex items-center gap-2">
+            {items.length > 0 && (
+              <button
+                type="button"
+                onClick={clearBag}
+                className="pressable rounded-full border border-black/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-black/60 hover:border-black/30 hover:text-black"
+              >
+                Clear all
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={closeCart}
+              aria-label="Close cart"
+              className="pressable flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-black hover:bg-black hover:text-white"
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 sm:py-6">
@@ -138,17 +157,27 @@ export default function CartDrawer() {
                     className="h-24 w-20 rounded-xl object-cover object-top border border-black/5 bg-white shrink-0"
                   />
                   <div className="flex flex-1 flex-col justify-between min-w-0">
-                    <div>
-                      <Link
-                        href={`/product/${item.slug}`}
-                        onClick={closeCart}
-                        className="font-editorial text-lg sm:text-xl text-black leading-snug hover:underline line-clamp-1"
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <Link
+                          href={`/product/${item.slug}`}
+                          onClick={closeCart}
+                          className="font-editorial text-lg sm:text-xl text-black leading-snug hover:underline line-clamp-1"
+                        >
+                          {item.name}
+                        </Link>
+                        <p className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-black/50">
+                          Size {item.size}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.slug, item.size)}
+                        aria-label={`Remove ${item.name}`}
+                        className="pressable flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/40 hover:bg-black/5 hover:text-black"
                       >
-                        {item.name}
-                      </Link>
-                      <p className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-black/50">
-                        Size {item.size}
-                      </p>
+                        <Trash2 size={14} />
+                      </button>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
