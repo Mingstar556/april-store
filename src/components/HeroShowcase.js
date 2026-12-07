@@ -79,7 +79,38 @@ export default function HeroShowcase() {
 
   return (
     <section className="relative min-h-[100svh] w-full bg-[#EFECE6] pt-20 pb-8 lg:pt-28 lg:pb-16 px-4 sm:px-8 flex items-center justify-center overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
+      {/* 3-Photo Matching Editorial Background Collage + 50% Transparency Layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+      >
+        <div className="mx-auto h-full w-full max-w-7xl grid grid-cols-3 gap-2.5 sm:gap-5 px-3 sm:px-8 py-6 items-center opacity-80">
+          <div className="h-[72%] sm:h-[80%] overflow-hidden rounded-t-full rounded-b-[28px] translate-y-4">
+            <img
+              src="/images/db-suit-model.jpg"
+              alt=""
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="h-[82%] sm:h-[88%] overflow-hidden rounded-t-full rounded-b-[28px] -translate-y-3">
+            <img
+              src="/images/shirt-tie-model.jpg"
+              alt=""
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="h-[72%] sm:h-[80%] overflow-hidden rounded-t-full rounded-b-[28px] translate-y-4">
+            <img
+              src="/images/loafer-model.jpg"
+              alt=""
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-[#EFECE6]/50 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
         {/* LEFT: Short Description about the Suit (centered on mobile) */}
         <div
           ref={infoRef}
